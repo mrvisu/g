@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mrakby Studio - ستوديو المراكبى</title>
+    <title>بوابة العملاء والإدارة | ستوديو المراكبي</title>
     <meta name="description" content="بوابة عملاء ستوديو المراكبي: إيصالك وتفاصيل طلبك وحالة التنفيذ والمدفوع والمتبقي في مكان واحد، مع أحدث عروض التصوير والخدمات.">
     <link rel="manifest" href="./manifest.webmanifest">
     <link id="app-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23eab308' d='M4 6h3l1.5-2h7L17 6h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm8 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2a2 2 0 1 1 0 0 4 2 0 0 1 0-4z'/%3E%3C/svg%3E">
@@ -153,6 +153,169 @@
         }
 
     </style>
+
+    <style id="studio-premium-redesign">
+      @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+      :root {
+        --studio-bg: #080d18;
+        --studio-surface: #101827;
+        --studio-surface-raised: #141f30;
+        --studio-border: rgba(148,163,184,.16);
+        --studio-gold: #d6b46a;
+        --studio-gold-soft: #f0d895;
+        --studio-muted: #9aa8ba;
+        --studio-radius: 20px;
+      }
+      html { scroll-behavior: smooth; }
+      body {
+        background: radial-gradient(ellipse at 50% -18%, rgba(199,157,75,.12), transparent 42%),
+                    radial-gradient(ellipse at 100% 65%, rgba(38,75,112,.11), transparent 35%), var(--studio-bg) !important;
+        color: #edf2f8;
+      }
+      #root { min-height: 100vh; }
+      #root > div.min-h-screen { background: transparent !important; }
+      #root nav.sticky {
+        background: rgba(8,13,24,.92) !important;
+        border-color: var(--studio-border) !important;
+        box-shadow: 0 12px 35px rgba(0,0,0,.24) !important;
+        backdrop-filter: blur(18px) saturate(135%);
+      }
+      #root nav.sticky > div { max-width: 1680px; margin-inline: auto; }
+      #root nav.sticky [class*="bg-gradient-to-l"][class*="from-yellow-400"] {
+        background: linear-gradient(135deg, #f0d895, #c79d4b) !important;
+        border-color: rgba(240,216,149,.8) !important;
+        box-shadow: 0 8px 22px rgba(199,157,75,.19) !important;
+      }
+      #root nav.sticky [class*="text-yellow-300"],
+      #root nav.sticky [class*="text-yellow-500"] { color: var(--studio-gold-soft) !important; }
+      #root .admin-app main { max-width: 1680px !important; margin-inline: auto !important; padding: 28px clamp(16px, 2.4vw, 40px) 64px !important; }
+      /* Keep animation opacity-only: transforms on ancestors can trap fixed dialogs inside page flow. */
+      #root .admin-app main > * { animation: studio-arrive .24s ease both; }
+      @keyframes studio-arrive { from { opacity: 0; } to { opacity: 1; } }
+      .studio-operation-backdrop { position: fixed !important; inset: 0 !important; z-index: 230 !important; padding: clamp(10px, 2vw, 28px) !important; }
+      .studio-operation-dialog {
+        width: min(92vw, 980px) !important; max-width: min(92vw, 980px) !important;
+        height: min(90dvh, 900px) !important; max-height: min(90dvh, 900px) !important; padding: clamp(14px, 1.8vw, 24px) !important;
+        border: 1px solid rgba(214,180,106,.28) !important;
+        background: linear-gradient(145deg, #111b2b 0%, #0c1421 100%) !important;
+        box-shadow: 0 30px 100px rgba(0,0,0,.62), 0 0 0 1px rgba(255,255,255,.025) inset !important;
+        scrollbar-gutter: stable;
+      }
+      .studio-operation-dialog form { display: grid; gap: 11px !important; }
+      .studio-operation-dialog form > .flex.items-center.gap-2.border-b { margin-top: 4px; padding: 10px 12px !important; border: 1px solid rgba(214,180,106,.16) !important; border-radius: 13px; background: rgba(214,180,106,.045); }
+      .studio-operation-dialog form > div.rounded-2xl { border-color: rgba(148,163,184,.18) !important; }
+      .studio-operation-dialog h2 { letter-spacing: -.02em; }
+      .studio-operation-dialog input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+      .studio-operation-dialog select, .studio-operation-dialog textarea { min-height: 40px; border-radius: 12px !important; }
+      .studio-operation-dialog form > div:not(.flex.items-center.gap-2.border-b) { margin-block: 0 !important; }
+      .studio-operation-dialog form label { line-height: 1.45; }
+      .studio-operation-dialog form .p-4 { padding: 12px !important; }
+      .studio-operation-dialog form .mb-4, .studio-operation-dialog form .mb-5 { margin-bottom: .55rem !important; }
+      .studio-feedback-menu { box-sizing: border-box; max-width: calc(100vw - 24px) !important; overflow: hidden; box-shadow: 0 22px 70px rgba(0,0,0,.56) !important; }
+      #root .fixed.inset-0.z-\[260\] { z-index: 260 !important; }
+      #root .bg-slate-900.rounded-2xl,
+      #root .bg-slate-900.rounded-3xl,
+      #root .bg-gradient-to-br.from-slate-900,
+      #root .bg-gradient-to-l.from-slate-900 {
+        border-color: var(--studio-border) !important;
+        box-shadow: 0 12px 32px rgba(0,0,0,.20) !important;
+      }
+      #root .admin-app article.group,
+      #root .admin-app [class*="rounded-2xl"][class*="border"] { transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+      #root .admin-app article.group:hover { border-color: rgba(214,180,106,.32) !important; }
+      #root input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+      #root select, #root textarea {
+        border-color: rgba(148,163,184,.22) !important;
+        background-color: rgba(8,13,24,.68) !important;
+        color: #f1f5f9 !important;
+        box-shadow: inset 0 1px 2px rgba(0,0,0,.14);
+      }
+      #root input::placeholder, #root textarea::placeholder { color: #748398 !important; opacity: 1; }
+      #root input:focus, #root select:focus, #root textarea:focus {
+        border-color: rgba(214,180,106,.76) !important;
+        box-shadow: 0 0 0 3px rgba(214,180,106,.14) !important;
+      }
+      #root button { border-radius: 12px; }
+      #root button:not(:disabled):hover { transform: translateY(-1px); }
+      #root button:active { transform: translateY(0); }
+      #root .admin-app button[class*="bg-yellow-"],
+      #root .admin-app button[class*="from-yellow-"] { box-shadow: 0 7px 20px rgba(199,157,75,.13); }
+      #root table { border-collapse: separate; border-spacing: 0; }
+      #root th { color: #d7c28e; letter-spacing: .01em; }
+      #root td, #root th { border-color: rgba(148,163,184,.13) !important; }
+      #root .custom-scrollbar::-webkit-scrollbar-thumb { background: #526075; }
+      #root .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #728098; }
+      /* Customer-facing pages keep their existing visual semantics, with calmer surfaces. */
+      #root .min-h-screen.bg-slate-950 { background-color: transparent !important; }
+      #root [role="dialog"] { backdrop-filter: blur(8px); }
+      @media (max-width: 640px) {
+        #root .admin-app main { padding: 16px 12px 40px !important; }
+        .studio-operation-backdrop { align-items: flex-start !important; overflow-y: auto !important; }
+        .studio-operation-dialog { width: 100% !important; max-width: 100% !important; height: calc(100dvh - 20px) !important; max-height: calc(100dvh - 20px) !important; padding: 14px !important; border-radius: 20px !important; }
+        .studio-feedback-menu { max-height: calc(100dvh - 24px) !important; }
+        #root nav.sticky > div { padding-inline: 12px; }
+        #root nav.sticky .grid { gap: 7px; }
+        #root nav.sticky button { min-height: 42px; }
+        #root .admin-app .overflow-x-auto { border-radius: 14px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        #root *, #root *::before, #root *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+      }
+      .studio-customer-archive {
+        border-color: rgba(214,180,106,.25) !important;
+        background: linear-gradient(135deg, rgba(17,27,43,.98), rgba(10,16,28,.98) 62%, rgba(42,34,21,.3)) !important;
+        box-shadow: 0 18px 46px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.025) !important;
+      }
+      .studio-customer-archive-head {
+        border-bottom: 1px solid rgba(214,180,106,.12);
+        background: linear-gradient(100deg, rgba(214,180,106,.065), rgba(8,13,24,.3) 44%, rgba(8,13,24,.68)) !important;
+      }
+      .studio-customer-archive-head > button > span:first-child {
+        background: linear-gradient(145deg, rgba(214,180,106,.18), rgba(214,180,106,.055)) !important;
+        border-color: rgba(214,180,106,.34) !important; color: #ead08b !important;
+        box-shadow: 0 5px 14px rgba(0,0,0,.2);
+      }
+      .studio-customer-archive-head > button strong { color: #f1e6c7 !important; }
+      .studio-customer-archive-head > div.grid > * {
+        border-radius: 14px !important; box-shadow: 0 5px 15px rgba(0,0,0,.14);
+        transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+      }
+      .studio-customer-archive-head > div.grid > *:hover { transform: translateY(-2px); border-color: rgba(214,180,106,.42) !important; box-shadow: 0 10px 22px rgba(0,0,0,.22); }
+      .studio-customer-archive > div:last-child { border-color: rgba(214,180,106,.14) !important; }
+      @media print {
+        body { background: #fff !important; color: #111 !important; }
+        #root nav, #root button { display: none !important; }
+        #root .admin-app main { padding: 0 !important; max-width: none !important; }
+      }
+      /* Mrakby Studio identity: deep midnight blue, warm champagne gold, crisp Arabic UI type. */
+      #root, #root button, #root input, #root select, #root textarea { font-family: 'Cairo', sans-serif !important; }
+      #root h1, #root h2, #root h3, #root h4 { font-family: 'Cairo', sans-serif !important; letter-spacing: -.015em; }
+      #root .text-yellow-400, #root .text-yellow-300, #root .text-amber-300 { color: #e8c879 !important; }
+      #root .border-yellow-500\/30, #root .border-amber-500\/30 { border-color: rgba(214,180,106,.34) !important; }
+      #root .admin-app main h2 { text-wrap: balance; }
+      #root .admin-app main .text-slate-500 { color: #9aa8ba !important; }
+      #root .admin-app main .border-slate-800 { border-color: rgba(148,163,184,.17) !important; }
+      #root .admin-app main .bg-blue-600 { background-color: #b9944f !important; }
+      #root .admin-app main .hover\:bg-blue-500:hover { background-color: #d4b56e !important; }
+      .studio-reward-request {
+        position: relative !important; z-index: 2; display: inline-grid; place-items: center;
+        width: 34px; height: 34px; min-width: 34px; min-height: 34px; padding: 0 !important;
+        border-radius: 11px !important; color: #171b25 !important;
+        background: linear-gradient(140deg,#f3dda0,#d5b365 60%,#bd8d3d) !important;
+        border: 1px solid rgba(255,239,188,.7) !important;
+        box-shadow: 0 5px 14px rgba(201,155,70,.24), inset 0 1px 0 rgba(255,255,255,.45) !important;
+        animation: gift-nudge 3.4s ease-in-out infinite;
+      }
+      .studio-reward-request:hover { filter: brightness(1.08); transform: translateY(-2px) rotate(-6deg) scale(1.06); }
+      @keyframes gift-nudge { 0%,88%,100% { transform: translateY(0) rotate(0); } 92% { transform: translateY(-2px) rotate(-7deg); } 96% { transform: translateY(0) rotate(5deg); } }
+      .studio-payment-modal { position: fixed !important; inset: 0 !important; z-index: 12000 !important; }
+      @media (prefers-reduced-motion: reduce) { .studio-reward-request { animation: none !important; } }
+      @media (min-width: 641px) and (max-height: 760px) {
+        .studio-operation-dialog { height: 96dvh !important; max-height: 96dvh !important; }
+      }
+    </style>
+
 </head>
 <body>
     <div id="root"></div>
@@ -1620,6 +1783,20 @@
 
         const Navigation = ({ settings, activeTab, setActiveTab, onLogout, feedbacks, unreadCount, onViewFeedback }) => {
             const [showNotif, setShowNotif] = useState(false);
+            const [notifPosition, setNotifPosition] = useState({ top: 100, right: 12 });
+            const notifAnchorRef = useRef(null);
+            const notifPanelRef = useRef(null);
+            useEffect(() => {
+              if (!showNotif) return;
+              const closeOnOutside = (event) => {
+                if (notifAnchorRef.current?.contains(event.target) || notifPanelRef.current?.contains(event.target)) return;
+                setShowNotif(false);
+              };
+              const closeOnEscape = (event) => { if (event.key === 'Escape') setShowNotif(false); };
+              document.addEventListener('pointerdown', closeOnOutside);
+              document.addEventListener('keydown', closeOnEscape);
+              return () => { document.removeEventListener('pointerdown', closeOnOutside); document.removeEventListener('keydown', closeOnEscape); };
+            }, [showNotif]);
             const navItems = [
               { id: 'dashboard', icon: <i className="ph ph-squares-four text-xl"></i>, label: 'الرئيسية' },
               { id: 'appointments', icon: <i className="ph ph-calendar-plus text-xl"></i>, label: 'مواعيد التصوير' },
@@ -1643,12 +1820,12 @@
                       </div>
                     </div>
                     <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-                      <div className="relative">
-                        <button type="button" aria-label={`التقييمات والآراء${unreadCount > 0 ? `، ${unreadCount} غير مقروء` : ''}`} aria-expanded={showNotif} onClick={() => setShowNotif(!showNotif)} className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-300 transition hover:border-yellow-400/40 hover:text-yellow-300 sm:h-11 sm:w-11">
+                      <div className="relative" ref={notifAnchorRef}>
+                        <button type="button" aria-label={`التقييمات والآراء${unreadCount > 0 ? `، ${unreadCount} غير مقروء` : ''}`} aria-expanded={showNotif} onClick={(event) => { if (!showNotif) { const rect = event.currentTarget.getBoundingClientRect(); setNotifPosition({ top: Math.min(rect.bottom + 10, Math.max(12, window.innerHeight - 420)), right: Math.min(Math.max(12, window.innerWidth - rect.right), Math.max(12, window.innerWidth - 340)) }); } setShowNotif(!showNotif); }} className="relative flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 text-slate-300 transition hover:border-yellow-400/40 hover:text-yellow-300 sm:h-11 sm:w-11">
                           <i className="ph-fill ph-bell text-xl"></i>
                           {unreadCount > 0 && <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full border-2 border-slate-950 bg-red-500 px-1 text-[9px] font-black text-white shadow-lg">{unreadCount > 99 ? '99+' : unreadCount}</span>}
                         </button>
-                        {showNotif && <div className="absolute right-0 z-[80] mt-3 flex max-h-[min(400px,70vh)] w-[min(20rem,calc(100vw-1.5rem))] flex-col rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-2xl">
+                        {showNotif && <div style={{ top: Math.max(12, notifPosition.top), right: notifPosition.right }} ref={notifPanelRef} className="studio-feedback-menu fixed z-[1000] flex max-h-[min(400px,calc(100dvh-24px))] w-[min(20rem,calc(100vw-24px))] flex-col rounded-2xl border border-slate-700 bg-slate-900 p-2 shadow-2xl">
                           <div className="mb-2 flex items-center justify-between border-b border-slate-700 px-2 pb-2"><span className="text-sm font-black text-slate-200">التقييمات والآراء ({feedbacks.length})</span><button type="button" aria-label="إغلاق التقييمات" onClick={() => setShowNotif(false)} className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"><i className="ph ph-x"></i></button></div>
                           <div className="custom-scrollbar flex flex-col gap-2 overflow-y-auto pr-1">
                             {feedbacks.length === 0 ? <p className="py-4 text-center text-sm text-slate-500">لا توجد تقييمات بعد.</p> : feedbacks.map(fb => <button type="button" key={fb.id} onClick={() => { onViewFeedback(fb); setShowNotif(false); }} className={`rounded-xl border p-3 text-right transition ${!fb.adminReadFeedback ? 'border-yellow-500/40 bg-yellow-950/20' : 'border-slate-700 bg-slate-950 hover:border-slate-500'}`}>
@@ -2273,8 +2450,8 @@
               setPayModal(null);
             };
             const displayName = payModal.type === 'wedding' ? `${payModal.groomName || ''} و ${payModal.brideName || ''}`.trim() || 'بدون اسم' : payModal.clientName;
-            return (
-              <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center z-[140] p-4 m-auto animate-fadeIn" onClick={() => setPayModal(null)}>
+            return ReactDOM.createPortal(
+              <div className="studio-payment-modal fixed inset-0 bg-slate-950/90 backdrop-blur-sm flex items-center justify-center z-[12000] p-4 m-auto animate-fadeIn" onClick={() => setPayModal(null)}>
                 <div className="bg-slate-900 p-5 rounded-3xl shadow-2xl border border-slate-800 w-full max-w-sm relative m-auto" onClick={e => e.stopPropagation()}>
                   <button onClick={() => setPayModal(null)} className="absolute top-4 left-4 p-2 text-slate-500 hover:text-red-400"><i className="ph ph-x text-xl"></i></button>
                   <h3 className="text-xl font-black mb-4 border-b border-slate-800 pb-3 text-center text-slate-100 flex items-center justify-center gap-2">
@@ -2305,7 +2482,8 @@
                     </button>
                   </form>
                 </div>
-              </div>
+              </div>,
+              document.body
             );
         };
 
@@ -2688,16 +2866,15 @@
             };
 
             return (
-                <section className="overflow-hidden rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/20 shadow-xl shadow-black/10">
-                    <div className="flex w-full flex-col gap-3 bg-slate-950/40 p-4 sm:p-5 xl:flex-row xl:items-center xl:justify-between">
+                <section className="studio-customer-archive overflow-hidden rounded-3xl border border-cyan-400/20 bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/20 shadow-xl shadow-black/10">
+                    <div className="studio-customer-archive-head flex w-full flex-col gap-3 bg-slate-950/40 p-4 sm:p-5 xl:flex-row xl:items-center xl:justify-between">
                         <button type="button" aria-expanded={isOpen} onClick={() => setIsOpen(value => !value)} className="flex min-w-0 items-center gap-3 self-start text-right xl:self-auto">
                             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-cyan-400/25 bg-cyan-500/10 text-cyan-200"><i className="ph-fill ph-archive-box text-xl"></i></span>
-                            <span className="min-w-0"><strong className="block truncate text-base font-black text-white sm:text-lg">أرشيف العملاء</strong><span className="mt-0.5 block truncate text-[11px] text-slate-400">إعادة التواصل وطلب التقييم · {completedRecords.length} أعمال مكتملة</span></span>
+                            <span className="min-w-0"><strong className="block truncate text-base font-black text-white sm:text-lg">أرشيف العملاء</strong><span className="mt-0.5 block truncate text-[11px] text-slate-400">سجل العملاء وملخص النشاط · {completedRecords.length} أعمال مكتملة</span></span>
                             <i className={`ph-bold ${isOpen ? 'ph-caret-up' : 'ph-caret-down'} text-cyan-200`}></i>
                         </button>
-                        <div className="grid w-full min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7">
+                        <div className="grid w-full min-w-0 grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
                             <button type="button" onClick={() => setShowRepeatReceipts(true)} title="عرض أرقام إيصالات العملاء الأكثر زيارة" className="min-w-0 w-full rounded-xl border border-blue-400/20 bg-blue-950/30 px-3 py-2 text-center transition hover:border-blue-300/50"><span className="block truncate text-[10px] text-blue-100/70">إجمالي الإيصالات</span><strong className="mt-0.5 flex items-center justify-center gap-1 text-base font-black text-blue-200"><i className="ph-fill ph-receipt"></i>{(allRecords || []).length}</strong></button>
-                            <span className="min-w-0 w-full rounded-xl border border-cyan-400/20 bg-cyan-950/30 px-3 py-2 text-center"><span className="block truncate text-[10px] text-cyan-100/70">مكتملة</span><strong className="mt-0.5 block text-base font-black text-cyan-200">{completedRecords.length}</strong></span>
                             <div className="min-w-0 w-full rounded-xl border border-yellow-400/25 bg-gradient-to-br from-yellow-950/45 to-amber-950/20 px-3 py-2 text-center shadow-sm shadow-yellow-950/20" title="ملخص مخزون الطباعة الفورية وعدد الطباعات خلال الشهر الحالي"><span className="block truncate text-[10px] font-bold text-yellow-100/80"><i className="ph-fill ph-printer ml-1 text-yellow-300"></i>ملخص الطباعة الفورية</span><div className="mt-1.5 grid grid-cols-2 divide-x divide-x-reverse divide-yellow-400/15"><div className="px-1"><span className="block text-[9px] text-slate-400">ورق متاح</span><strong className="mt-0.5 block text-sm font-black text-yellow-200">{Number(inventory?.['ورق طباعة صور'] || 0).toLocaleString('en-US')}</strong></div><div className="px-1"><span className="block text-[9px] text-slate-400">طباعات الشهر</span><strong className="mt-0.5 block text-sm font-black text-amber-200">{monthlyInstantPrintCount.toLocaleString('en-US')}</strong></div></div></div>
                             <div className="min-w-0 w-full rounded-xl border border-fuchsia-400/25 bg-gradient-to-br from-fuchsia-950/40 to-violet-950/25 px-3 py-2 text-center shadow-sm" title="عدد طباعات المقاسات العادية خلال الشهر الحالي"><span className="block truncate text-[10px] font-bold text-fuchsia-100/85"><i className="ph-fill ph-image ml-1 text-fuchsia-300"></i>ملخص الطباعة العادية</span><strong className="mt-1 block text-sm font-black text-fuchsia-200">{monthlyRegularPrintSummary.total.toLocaleString('en-US')} طبعة هذا الشهر</strong><span className="mt-1 block truncate text-[9px] text-fuchsia-100/65">{Object.entries(monthlyRegularPrintSummary.bySize).map(([size, qty]) => `${size}: ${qty}`).join(' · ') || 'لا توجد طباعات مسجلة هذا الشهر'}</span></div>
                             <span className="min-w-0 w-full rounded-xl border border-amber-400/20 bg-amber-950/20 px-3 py-2 text-center"><span className="block truncate text-[10px] text-amber-100/70">بانتظار التقييم</span><strong className="mt-0.5 block text-base font-black text-amber-200">{pendingRatingCount}</strong></span>
@@ -3114,6 +3291,18 @@
                     setIsSavingInstantReview(false);
                 }
             };
+            useEffect(() => {
+                const handleKeyboardSave = (event) => {
+                    const isSaveShortcut = (event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's';
+                    if (!showAddModal || !isSaveShortcut) return;
+                    const operationForm = document.getElementById('new-operation-form');
+                    if (!operationForm || !operationForm.contains(event.target)) return;
+                    event.preventDefault();
+                    handleSubmit({ preventDefault: () => {} });
+                };
+                window.addEventListener('keydown', handleKeyboardSave);
+                return () => window.removeEventListener('keydown', handleKeyboardSave);
+            }, [showAddModal, handleSubmit]);
             const handleDelete = async (phone, recordId, collectionName) => onDeleteCustomer(phone, recordId, collectionName);
             const openIncompleteReceiptDelete = async () => {
                 setIncompleteReceiptDeleteResult(''); setIncompleteReceiptPreviewCount(0); setIncompleteReceiptPreviewIds([]);
@@ -3244,7 +3433,7 @@
             return (
                 <>
                 {instantReview && <div className="fixed inset-0 z-[245] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm" role="dialog" aria-modal="true"><div className="w-full max-w-md overflow-hidden rounded-3xl border border-yellow-400/40 bg-slate-900 shadow-2xl"><div className="h-1.5 bg-gradient-to-l from-yellow-400 to-amber-600"></div><div key={instantReview.id} className="p-5 sm:p-6 text-right animate-fadeIn"><div className="flex items-center gap-3 mb-4"><div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-yellow-500/15 text-yellow-300"><i className="ph-fill ph-lightning text-3xl"></i></div><div><h3 className="text-lg font-black text-white">تذكير بطباعة فورية</h3><p className="text-xs text-slate-400 mt-1">مرّت 30 دقيقة على تسجيل الطلب اليوم</p></div></div>{isSavingInstantReview && <p className="mb-3 rounded-lg border border-yellow-400/20 bg-yellow-950/20 px-3 py-2 text-[11px] font-bold text-yellow-200 animate-fadeIn">جار حفظ المراجعة والانتقال للإيصال التالي...</p>}<div className="rounded-2xl border border-slate-700 bg-slate-950 p-4 mb-5"><p className="text-sm font-black text-white">{getRecordDisplayName(instantReview)}</p><p className="text-xs text-yellow-200 mt-2 font-mono">إيصال #{instantReview.receiptNo}</p><p className="text-[11px] text-slate-400 mt-2">التسجيل: {formatDate(instantReview.dateTime || instantReview.createdAt)}</p><div className="mt-3 flex flex-wrap gap-1.5">{(Array.isArray(instantReview.photoNo) ? instantReview.photoNo : []).filter(photo => String(typeof photo === 'object' ? photo.number || '' : photo).trim()).map((photo, idx) => <span key={idx} className="rounded-lg border border-blue-500/25 bg-blue-950/40 px-2 py-1 text-[10px] font-mono font-black text-blue-100">صورة {typeof photo === 'object' ? photo.number : photo}</span>)}{getExplicitInstantPrintItems(instantReview).map((item, idx) => <span key={`instant-${idx}`} className="rounded-lg border border-yellow-500/25 bg-yellow-950/40 px-2 py-1 text-[10px] font-black text-yellow-100">فوري: {item.qty} × {item.unitPrice} ج.م</span>)}</div></div><button type="button" onClick={() => resolveInstantReview(instantReview)} disabled={isSavingInstantReview} className="w-full rounded-xl bg-yellow-500 hover:bg-yellow-400 px-4 py-3 text-sm font-black text-slate-950 disabled:cursor-wait disabled:opacity-60"><i className="ph-fill ph-check-circle ml-1"></i> تمت المراجعة</button></div></div></div>}
-                {overdueReview && <div className="fixed inset-0 z-[240] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm" role="dialog" aria-modal="true"><div className="w-full max-w-md overflow-hidden rounded-3xl border border-amber-400/40 bg-slate-900 shadow-2xl"><div className="h-1.5 bg-gradient-to-l from-amber-500 to-red-500"></div><div key={overdueReview.id} className="p-5 sm:p-6 text-right animate-fadeIn"><div className="flex items-center gap-3 mb-4"><div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-300"><i className="ph-fill ph-warning-circle text-3xl"></i></div><div><h3 className="text-lg font-black text-white">مراجعة شغل متأخر</h3><p className="text-xs text-slate-400 mt-1">مرّ أكثر من يوم دون إكمال هذا الطلب</p></div></div>{isSavingOverdueReview && <p className="mb-3 rounded-lg border border-amber-400/20 bg-amber-950/20 px-3 py-2 text-[11px] font-bold text-amber-200 animate-fadeIn">جار حفظ المراجعة والانتقال للإيصال التالي...</p>}<div className="rounded-2xl border border-slate-700 bg-slate-950 p-4 mb-5"><p className="text-sm font-black text-white">{getRecordDisplayName(overdueReview)}</p><p className="text-xs text-amber-200 mt-2 font-mono">إيصال #{overdueReview.receiptNo}</p><p className="text-[11px] text-slate-400 mt-2">التسجيل: {formatDate(overdueReview.dateTime || overdueReview.createdAt)}</p><div className="mt-3 flex flex-wrap gap-1.5">{(Array.isArray(overdueReview.photoNo) ? overdueReview.photoNo : []).filter(photo => String(typeof photo === 'object' ? photo.number || '' : photo).trim()).map((photo, idx) => <span key={idx} className="rounded-lg border border-blue-500/25 bg-blue-950/40 px-2 py-1 text-[10px] font-mono font-black text-blue-100">صورة {typeof photo === 'object' ? photo.number : photo}</span>)}</div><p className="text-[11px] text-slate-400 mt-3">هل تم الانتهاء من العمل؟</p></div><div className="grid grid-cols-2 gap-2 sm:grid-cols-5"><button type="button" onClick={() => resolveOverdueReview(overdueReview, overdueReview.type === 'wedding' ? 4 : 1)} disabled={isSavingOverdueReview} className="flex min-h-12 items-center justify-center gap-1 rounded-xl border border-orange-400/30 bg-orange-950/35 px-2 py-2 text-[10px] font-black text-orange-200 transition hover:border-orange-300 hover:bg-orange-900/50 disabled:cursor-wait disabled:opacity-60 sm:text-xs"><i className="ph-fill ph-spinner-gap"></i> جاري العمل</button><button type="button" onClick={() => resolveOverdueReview(overdueReview, overdueReview.type === 'wedding' ? 5 : 2)} disabled={isSavingOverdueReview} className="flex min-h-12 items-center justify-center gap-1 rounded-xl bg-emerald-600 px-2 py-2 text-[10px] font-black text-white transition hover:bg-emerald-500 disabled:cursor-wait disabled:opacity-60 sm:text-xs"><i className="ph-fill ph-check-circle"></i> جاهز للتسليم</button><button type="button" onClick={async () => { const record = overdueReview; const saved = await resolveOverdueReview(record, record.type === 'wedding' ? 6 : 3); if (saved && Number(record.remaining) > 0) setPayModal({...record, paymentType: 'cash'}); }} disabled={isSavingOverdueReview} className="flex min-h-12 items-center justify-center gap-1 rounded-xl bg-purple-600 px-2 py-2 text-[10px] font-black text-white transition hover:bg-purple-500 disabled:cursor-wait disabled:opacity-60 sm:text-xs"><i className="ph-fill ph-package"></i> تم التسليم{Number(overdueReview.remaining) > 0 && <span className="text-[9px] text-purple-100/80">· سداد</span>}</button><button type="button" onClick={() => resolveOverdueReview(overdueReview, Number(overdueReview.status || 0))} disabled={isSavingOverdueReview} className="flex min-h-12 items-center justify-center gap-1 rounded-xl border border-slate-700 bg-slate-800 px-2 py-2 text-[10px] font-bold text-slate-200 transition hover:bg-slate-700 disabled:cursor-wait disabled:opacity-60 sm:text-xs"><i className="ph-fill ph-clock-counter-clockwise"></i> مراجعة لاحقًا</button><button type="button" onClick={snoozeOverdueReviews} disabled={isSavingOverdueReview} className="flex min-h-12 items-center justify-center gap-1 rounded-xl border border-amber-500/30 bg-amber-950/30 px-2 py-2 text-[10px] font-bold text-amber-200 transition hover:bg-amber-900/40 disabled:cursor-wait disabled:opacity-60 sm:text-xs"><i className="ph-fill ph-clock"></i> تذكير لاحقًا</button></div></div></div></div>}
+                {overdueReview && <div className="fixed inset-0 z-[240] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm" role="dialog" aria-modal="true"><div className="w-full max-w-md overflow-hidden rounded-3xl border border-amber-400/40 bg-slate-900 shadow-2xl"><div className="h-1.5 bg-gradient-to-l from-amber-500 to-red-500"></div><div key={overdueReview.id} className="p-5 sm:p-6 text-right animate-fadeIn"><div className="flex items-center gap-3 mb-4"><div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-500/15 text-amber-300"><i className="ph-fill ph-warning-circle text-3xl"></i></div><div><h3 className="text-lg font-black text-white">مراجعة شغل متأخر</h3><p className="text-xs text-slate-400 mt-1">مرّ أكثر من يوم دون إكمال هذا الطلب</p></div></div>{isSavingOverdueReview && <p className="mb-3 rounded-lg border border-amber-400/20 bg-amber-950/20 px-3 py-2 text-[11px] font-bold text-amber-200 animate-fadeIn">جار حفظ المراجعة والانتقال للإيصال التالي...</p>}<div className="mb-5 overflow-hidden rounded-2xl border border-slate-700 bg-gradient-to-b from-slate-950 via-slate-950 to-slate-900 shadow-inner shadow-slate-950/50"><div className="flex items-start justify-between gap-3 border-b border-slate-800 bg-gradient-to-l from-amber-950/40 via-slate-950 to-slate-950 p-4"><div className="flex min-w-0 items-start gap-3"><span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-blue-400/20 bg-blue-500/10 text-blue-300"><i className="ph-fill ph-user-circle text-xl"></i></span><div className="min-w-0"><p className="truncate text-sm font-black text-white">{getRecordDisplayName(overdueReview)}</p><p className="mt-1 flex items-center gap-1 text-[11px] text-slate-400" dir="ltr"><i className="ph-fill ph-phone text-[10px] text-slate-500"></i>{overdueReview.phone || 'لا يوجد هاتف'}</p></div></div><div className="shrink-0 rounded-xl border border-amber-400/30 bg-amber-500/10 px-3 py-2 text-center shadow-lg shadow-amber-950/20"><span className="block text-[9px] font-bold text-amber-200/70">رقم الإيصال</span><strong className="mt-0.5 block font-mono text-sm font-black text-amber-100">#{overdueReview.receiptNo || '—'}</strong></div></div><div className="p-4"><div className="mb-3 grid grid-cols-2 gap-2 sm:grid-cols-3"><div className="rounded-xl border border-slate-800 bg-slate-900/80 p-3 text-right"><span className="flex items-center gap-1 text-[9px] text-slate-500"><i className="ph-fill ph-calendar-blank text-slate-600"></i>تاريخ التسجيل</span><strong className="mt-1 block text-[10px] text-slate-200">{formatDate(overdueReview.dateTime || overdueReview.createdAt)}</strong></div><div className="rounded-xl border border-blue-400/20 bg-blue-950/20 p-3 text-right"><span className="flex items-center gap-1 text-[9px] text-blue-200/70"><i className="ph-fill ph-receipt text-blue-300/70"></i>الإجمالي</span><strong className="mt-1 block text-sm font-black text-blue-100">{formatCurrency(overdueReview.total || 0)}</strong></div><div className="rounded-xl border border-emerald-400/20 bg-emerald-950/20 p-3 text-right"><span className="flex items-center gap-1 text-[9px] text-emerald-200/70"><i className="ph-fill ph-check-circle text-emerald-300/70"></i>المدفوع</span><strong className="mt-1 block text-sm font-black text-emerald-100">{formatCurrency(overdueReview.paid || 0)}</strong></div></div><div className="mb-3 rounded-2xl border border-red-400/45 bg-gradient-to-l from-red-950/70 via-red-950/35 to-slate-900/80 p-4 shadow-lg shadow-red-950/20"><div className="flex items-center justify-between gap-3"><div><span className="flex items-center gap-1.5 text-[10px] font-bold text-red-200/80"><i className="ph-fill ph-warning-circle text-sm text-red-300"></i>المبلغ المتبقي للتحصيل</span><p className="mt-1 text-[9px] text-red-100/50">يتم فتح نافذة السداد عند اختيار تم التسليم</p></div><strong className="font-mono text-xl font-black tracking-tight text-red-100 sm:text-2xl">{formatCurrency(overdueReview.remaining || 0)}</strong></div></div>{(overdueReview.pickupDate || overdueReview.weddingDate) && <div className="mb-3 flex items-center justify-between gap-3 rounded-2xl border border-cyan-400/35 bg-gradient-to-l from-cyan-950/50 to-slate-900/80 p-3.5 shadow-lg shadow-cyan-950/10"><div className="flex items-center gap-2.5"><span className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-300/25 bg-cyan-400/10 text-cyan-200"><i className="ph-fill ph-calendar-check text-lg"></i></span><div><span className="block text-[9px] font-bold text-cyan-100/60">موعد التسليم</span><strong className="mt-0.5 block text-sm font-black text-cyan-100">{formatDateOnly(overdueReview.pickupDate || overdueReview.weddingDate)}</strong></div></div><i className="ph-fill ph-clock-countdown text-xl text-cyan-300/60"></i></div>}<div className="flex flex-wrap gap-1.5">{(Array.isArray(overdueReview.photoNo) ? overdueReview.photoNo : []).filter(photo => String(typeof photo === 'object' ? photo.number || '' : photo).trim()).map((photo, idx) => <span key={idx} className="rounded-lg border border-blue-500/25 bg-blue-950/40 px-2 py-1 text-[10px] font-mono font-black text-blue-100"><i className="ph-fill ph-image-square mr-1 text-blue-300/70"></i>صورة {typeof photo === 'object' ? photo.number : photo}</span>)}</div><p className="mt-3 text-[11px] text-slate-400">اختر الحالة المناسبة لهذا الطلب:</p></div></div><div className="grid grid-cols-2 gap-2"><button type="button" onClick={() => resolveOverdueReview(overdueReview, overdueReview.type === 'wedding' ? 4 : 1)} disabled={isSavingOverdueReview} className="flex min-h-12 items-center justify-center gap-1 rounded-xl border border-orange-400/30 bg-orange-950/35 px-2 py-2 text-[10px] font-black text-orange-200 transition hover:border-orange-300 hover:bg-orange-900/50 disabled:cursor-wait disabled:opacity-60 sm:text-xs"><i className="ph-fill ph-spinner-gap"></i> جاري العمل</button><button type="button" onClick={() => resolveOverdueReview(overdueReview, overdueReview.type === 'wedding' ? 5 : 2)} disabled={isSavingOverdueReview} className="flex min-h-12 items-center justify-center gap-1 rounded-xl bg-emerald-600 px-2 py-2 text-[10px] font-black text-white transition hover:bg-emerald-500 disabled:cursor-wait disabled:opacity-60 sm:text-xs"><i className="ph-fill ph-check-circle"></i> جاهز للتسليم</button><button type="button" onClick={async () => { const record = overdueReview; const saved = await resolveOverdueReview(record, record.type === 'wedding' ? 6 : 3); if (saved && Number(record.remaining) > 0) setPayModal({...record, paymentType: 'cash'}); }} disabled={isSavingOverdueReview} className="flex min-h-12 items-center justify-center gap-1 rounded-xl bg-purple-600 px-2 py-2 text-[10px] font-black text-white transition hover:bg-purple-500 disabled:cursor-wait disabled:opacity-60 sm:text-xs"><i className="ph-fill ph-package"></i> تم التسليم{Number(overdueReview.remaining) > 0 && <span className="text-[9px] text-purple-100/80">· سداد</span>}</button><button type="button" onClick={() => resolveOverdueReview(overdueReview, Number(overdueReview.status || 0))} disabled={isSavingOverdueReview} className="flex min-h-12 items-center justify-center gap-1 rounded-xl border border-slate-700 bg-slate-800 px-2 py-2 text-[10px] font-bold text-slate-200 transition hover:bg-slate-700 disabled:cursor-wait disabled:opacity-60 sm:text-xs"><i className="ph-fill ph-clock-counter-clockwise"></i> مراجعة لاحقًا</button><button type="button" onClick={snoozeOverdueReviews} disabled={isSavingOverdueReview} className="col-span-2 flex min-h-12 items-center justify-center gap-1 rounded-xl border border-amber-500/30 bg-amber-950/30 px-2 py-2 text-[10px] font-bold text-amber-200 transition hover:bg-amber-900/40 disabled:cursor-wait disabled:opacity-60 sm:text-xs"><i className="ph-fill ph-clock"></i> تذكير لاحقًا</button></div></div></div></div>}
                 <div className="space-y-6">
                 
                 <div className="rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950/20 p-3 shadow-lg shadow-slate-950/20 sm:p-4">
@@ -3298,16 +3487,13 @@
                 )}
 
                 {showAddModal && (
-                  <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center z-[130] p-4">
-                    <div className="bg-slate-900 p-6 rounded-3xl shadow-2xl border border-slate-800 w-full max-w-[min(96vw,1440px)] relative max-h-[90vh] overflow-y-auto custom-scrollbar m-auto">
-                      <button onClick={() => { setShowAddModal(false); setShowMissingPhotoConfirm(false); setLoyaltyAlert(''); }} className="absolute top-4 left-4 p-2 text-slate-500 hover:text-red-400"><i className="ph ph-x text-xl"></i></button>
+                  <div className="studio-operation-backdrop fixed inset-0 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center z-[130] p-4">
+                    <div className="studio-operation-dialog bg-slate-900 p-6 rounded-3xl shadow-2xl border border-slate-800 w-full max-w-[min(96vw,1440px)] relative max-h-[90vh] overflow-y-auto custom-scrollbar m-auto">
+                      <button type="button" aria-label="إغلاق نموذج العملية" onClick={() => { setShowAddModal(false); setShowMissingPhotoConfirm(false); setLoyaltyAlert(''); }} className="absolute left-4 top-4 flex h-10 w-10 items-center justify-center rounded-xl border border-slate-700/80 bg-slate-950/60 text-slate-400 transition hover:border-red-400/40 hover:bg-red-950/40 hover:text-red-200 focus:outline-none focus:ring-2 focus:ring-red-400/30"><i className="ph-bold ph-x text-lg"></i></button>
                       <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3"><h2 className="text-xl font-black text-slate-100">{isEditing ? 'تعديل العملية' : 'إضافة عملية جديدة'}</h2><span className="inline-flex items-center gap-2 rounded-xl border border-blue-800/50 bg-blue-900/30 px-3 py-2 text-sm font-bold text-blue-300"><span>رقم الإيصال:</span><strong className="text-lg">#{isEditing ? formData.receiptNo : settings.nextReceiptNo}</strong></span></div>
-                      <form onSubmit={handleSubmit} className="space-y-4">
+                      <form id="new-operation-form" onSubmit={handleSubmit} className="space-y-4">
                         {loyaltyAlert && <div className="bg-yellow-950/40 border border-yellow-500/50 text-yellow-400 p-3 rounded-xl text-sm font-bold shadow-inner">{loyaltyAlert}</div>}
-                        <div className="grid grid-cols-2 gap-2 rounded-2xl border border-slate-800 bg-slate-950/70 p-2 sm:grid-cols-5">
-                          {[['01', 'بيانات العميل', 'ph-user'], ['02', 'أرقام الصور', 'ph-images'], ['03', 'الطباعة والخدمات', 'ph-printer'], ['04', 'موعد التسليم', 'ph-calendar-check'], ['05', 'السداد والحفظ', 'ph-hand-coins']].map(([number, label, icon], index) => <div key={number} className={`flex min-w-0 items-center gap-2 rounded-xl px-2.5 py-2 ${index === 0 ? 'border border-blue-400/25 bg-blue-500/10 text-blue-100' : 'border border-slate-800/80 bg-slate-900/60 text-slate-400'}`}><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-slate-950/70 font-mono text-[9px] font-black">{number}</span><span className="flex min-w-0 items-center gap-1.5 text-[10px] font-black"><i className={`ph-fill ${icon} shrink-0`}></i><span className="truncate">{label}</span></span></div>)}
-                        </div>
-                        <div className="flex items-center gap-2 border-b border-slate-800 pb-2"><span className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-400/25 bg-blue-500/10 text-blue-300"><i className="ph-fill ph-user"></i></span><div><h3 className="text-sm font-black text-slate-100">بيانات العميل</h3><p className="text-[10px] text-slate-500">سجّل الاسم والهاتف أولًا لربط العملية بسجل العميل</p></div></div>
+                        <div className="flex items-center gap-2 border-b border-slate-800 pb-2"><span className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-400/25 bg-blue-500/10 text-blue-300"><i className="ph-fill ph-user"></i></span><div><h3 className="text-sm font-black text-slate-100">بيانات العميل</h3></div></div>
                         <div className="grid w-full grid-cols-1 gap-3 mb-5 lg:grid-cols-[minmax(0,1.35fr)_minmax(280px,1fr)]">
                             <div><label className="block text-[11px] text-slate-500 mb-1">الاسم الأساسي للإيصال (يُسجّل من الاستوديو)</label><input type="text" placeholder="اسم العميل" required className="w-full p-3 border border-slate-700 bg-slate-950 text-white placeholder-slate-500 rounded-xl focus:border-blue-500 outline-none text-sm" value={formData.clientName} onChange={e => setFormData({...formData, clientName: e.target.value})} /></div>
                             <div><label className="block text-[11px] text-slate-500 mb-1">رقم الهاتف <span className="text-slate-600">(اختياري)</span></label><input type="tel" inputMode="numeric" maxLength="15" placeholder="01XXXXXXXXX" aria-invalid={!!formData.phone && !isValidCustomerPhone(formData.phone)} className={`w-full p-3 border bg-slate-950 text-white placeholder-slate-500 rounded-xl outline-none text-sm ${formData.phone && !isValidCustomerPhone(formData.phone) ? 'border-amber-500 focus:border-amber-400' : 'border-slate-700 focus:border-blue-500'}`} value={formData.phone} onChange={e => handlePhoneChange(e.target.value)} onBlur={() => { if (formData.phone && !isValidCustomerPhone(formData.phone)) setFormData(prev => ({...prev, phone: ''})); }} />{formData.phone && !isValidCustomerPhone(formData.phone) && <small className="mt-1 block text-[10px] text-amber-300">رقم غير مطابق؛ سيُحفظ العميل بلا هاتف إذا لم يُصحح.</small>}</div>
@@ -3322,7 +3508,7 @@
                             {!isEditing && customerRewards.balance > 0 ? <label className="flex items-center gap-2 cursor-pointer rounded-xl border border-slate-700 bg-slate-900/80 px-3 py-2 text-[10px] hover:border-yellow-500/60"><input type="checkbox" checked={formData.useReward} onChange={(e) => setFormData({...formData, useReward: e.target.checked})} className="h-4 w-4 accent-yellow-500 shrink-0"/><span className="font-bold text-slate-200">استخدام الرصيد كخصم</span></label> : <div className="rounded-xl bg-slate-900/60 px-3 py-2 text-center text-[10px] text-slate-500">لا يوجد رصيد متاح حاليًا</div>}
                           </div>
                         </div>
-                        <div className="flex items-center gap-2 border-b border-slate-800 pb-2"><span className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-400/25 bg-cyan-500/10 text-cyan-300"><i className="ph-fill ph-images"></i></span><div><h3 className="text-sm font-black text-slate-100">الصور وموعد التسليم</h3><p className="text-[10px] text-slate-500">أدخل أرقام الصور ثم اختر الموعد المناسب للعميل</p></div></div>
+                        <div className="flex items-center gap-2 border-b border-slate-800 pb-2"><span className="flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-400/25 bg-cyan-500/10 text-cyan-300"><i className="ph-fill ph-images"></i></span><div><h3 className="text-sm font-black text-slate-100">الصور وموعد التسليم</h3></div></div>
                         <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,1.7fr)_minmax(380px,1fr)] gap-4 mb-5 items-stretch w-full">
                             <div className="bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950/30 p-4 rounded-2xl border border-blue-500/30 shadow-inner hover:border-blue-400/60 transition-colors min-w-0">
                                 <div className="flex items-start justify-between gap-3 mb-4 pb-3 border-b border-blue-500/15">
@@ -3369,7 +3555,7 @@
                             </div>
                         </div>
 
-                        <div className="flex items-center gap-2 border-b border-slate-800 pb-2"><span className="flex h-8 w-8 items-center justify-center rounded-lg border border-fuchsia-400/25 bg-fuchsia-500/10 text-fuchsia-300"><i className="ph-fill ph-printer"></i></span><div><h3 className="text-sm font-black text-slate-100">الخدمات وقوالب الطباعة</h3><p className="text-[10px] text-slate-500">اختر العروض والطبعات واربط كل خدمة برقم الصورة المناسب</p></div></div>
+                        <div className="flex items-center gap-2 border-b border-slate-800 pb-2"><span className="flex h-8 w-8 items-center justify-center rounded-lg border border-fuchsia-400/25 bg-fuchsia-500/10 text-fuchsia-300"><i className="ph-fill ph-printer"></i></span><div><h3 className="text-sm font-black text-slate-100">الخدمات وقوالب الطباعة</h3></div></div>
                         <PromoSelector settings={settings} selectedPromos={formData.selectedPromos} onChange={(selected) => setFormData({...formData, selectedPromos: selected})} />
 
                         {(getRegularPrintServices(settings.services).length > 0 || getInstantPrintService(settings.services)) && <div className="mb-4 rounded-2xl border border-fuchsia-400/30 bg-gradient-to-br from-fuchsia-950/35 via-slate-950 to-violet-950/25 p-3 sm:p-4 shadow-inner">
@@ -3389,7 +3575,7 @@
                         </>}
 
                         <div className="rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-emerald-950/20 via-slate-950 to-slate-950 p-3.5 shadow-inner">
-                          <div className="mb-3 flex items-center gap-2 border-b border-emerald-400/10 pb-2"><span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-400/25 bg-emerald-500/10 text-emerald-300"><i className="ph-fill ph-hand-coins"></i></span><div><h3 className="text-sm font-black text-emerald-100">السداد والحفظ</h3><p className="text-[10px] text-slate-500">راجع الحساب ثم احفظ العملية</p></div></div>
+                          <div className="mb-3 flex items-center gap-2 border-b border-emerald-400/10 pb-2"><span className="flex h-8 w-8 items-center justify-center rounded-lg border border-emerald-400/25 bg-emerald-500/10 text-emerald-300"><i className="ph-fill ph-hand-coins"></i></span><div><h3 className="text-sm font-black text-emerald-100">السداد والحفظ</h3></div></div>
                           <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                             <label className="min-w-0"><span className="mb-1 block px-1 text-[10px] font-black text-slate-400">الإجمالي</span><input type="number" placeholder="0" className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm font-bold text-white outline-none focus:border-blue-500" value={formData.total} onChange={e => setFormData({...formData, total: e.target.value})} /></label>
                             <label className="min-w-0"><span className="mb-1 block px-1 text-[10px] font-black text-slate-400">المدفوع الآن</span><input type="number" placeholder="0" className="w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-sm font-bold text-white outline-none focus:border-green-500" value={formData.paid} onChange={e => setFormData({...formData, paid: e.target.value})} /></label>
@@ -3400,7 +3586,7 @@
                             الباقي المستحق: {formatCurrency(displayFinalTotal - (parseFloat(formData.paid) || 0))}
                             {formData.useReward && !isEditing && <span className="block text-xs font-normal text-yellow-400 mt-1">(بعد خصم {Math.min(parseFloat(formData.total)||0, customerRewards.balance)} ج.م من رصيد المكافآت)</span>}
                         </div>
-                        <button type="submit" className="mt-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-l from-blue-600 to-cyan-500 py-3.5 text-sm font-black text-white shadow-lg shadow-blue-950/30 transition hover:-translate-y-0.5 hover:from-blue-500 hover:to-cyan-400"><i className="ph-fill ph-check-circle text-xl"></i><span>حفظ العملية وإصدار الإيصال</span></button>
+                        <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_auto]"><button type="submit" className="group flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl border border-cyan-300/30 bg-gradient-to-l from-blue-700 via-blue-600 to-cyan-500 px-5 py-3.5 text-sm font-black text-white shadow-xl shadow-blue-950/40 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-200/60 hover:from-blue-600 hover:via-blue-500 hover:to-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-300/50 active:translate-y-0"><i className="ph-fill ph-check-circle text-xl transition-transform group-hover:scale-110"></i><span>حفظ العملية وإصدار الإيصال</span><i className="ph-bold ph-arrow-left text-sm opacity-70 transition-transform group-hover:-translate-x-0.5"></i></button><button type="button" onClick={() => { setShowAddModal(false); setShowMissingPhotoConfirm(false); setLoyaltyAlert(''); }} className="flex min-h-14 items-center justify-center gap-2 rounded-2xl border border-slate-700 bg-slate-800/80 px-6 py-3.5 text-sm font-bold text-slate-200 transition hover:border-red-400/40 hover:bg-red-950/35 hover:text-red-200 focus:outline-none focus:ring-2 focus:ring-slate-500/50"><i className="ph ph-x-circle text-lg"></i><span>إلغاء</span></button></div>
                         {showMissingPhotoConfirm && <div className="fixed inset-0 z-[210] flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="missing-photo-title"><div className="w-full max-w-md overflow-hidden rounded-3xl border border-amber-400/30 bg-slate-900 shadow-2xl"><div className="h-1.5 bg-gradient-to-l from-amber-500 to-yellow-300"></div><div className="p-5 sm:p-6"><div className="mb-4 flex items-center gap-3"><div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-400/25 bg-amber-500/10 text-amber-300"><i className="ph-fill ph-warning-circle text-2xl"></i></div><div><h3 id="missing-photo-title" className="font-black text-white">تأكيد حفظ الإيصال</h3><p className="mt-1 text-xs text-slate-400">تنبيه قبل المتابعة</p></div></div><p className="mb-6 text-sm leading-7 text-slate-200">لم يتم إدخال رقم الصورة، هل أنت متأكد من المتابعة دون تسجيل رقم الصورة؟</p><div className="grid grid-cols-1 gap-2 sm:grid-cols-2"><button type="button" autoFocus onClick={() => setShowMissingPhotoConfirm(false)} className="rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-sm font-bold text-slate-100 transition hover:bg-slate-700">العودة لإدخال رقم الصورة</button><button type="button" onClick={() => handleSubmit(null, true)} className="rounded-xl bg-amber-500 px-4 py-3 text-sm font-black text-slate-950 transition hover:bg-amber-400">تخطي وحفظ</button></div></div></div></div>}
                         {photoNoteModal && <div className="fixed inset-0 z-[180] bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setPhotoNoteModal(null)}>
                             <div className="w-full max-w-2xl bg-slate-900 border border-blue-500/40 rounded-3xl p-5 sm:p-6 shadow-2xl" onClick={e => e.stopPropagation()} dir="rtl">
@@ -5334,6 +5520,11 @@
               const clientPhotoRows = trackingPhotoItems.filter(photo => photo.serviceType || photo.service || photo.note);
               const clientRegularPrintItems = Array.isArray(txn.regularPrintItems) ? txn.regularPrintItems.filter(item => item && Number(item.qty) > 0) : [];
               const clientInstantPrintItems = getExplicitInstantPrintItems(txn);
+              const clientServiceSummary = [
+                  clientDisplayReqs,
+                  ...clientPhotoRows.map(photo => [photo.number ? `صورة ${photo.number}` : '', photo.serviceType || photo.service, photo.note].filter(Boolean).join(' — ')),
+                  clientInstantPrintItems.length ? `طباعة فورية (${clientInstantPrintItems.reduce((sum, item) => sum + (Number(item.qty) || 0), 0)} طبعة)` : ''
+              ].filter(Boolean).join(' · ');
               const hasPhotoNameRequest = Boolean(txn.writeNameOnPhoto || txn.identityConfirmed || String(txn.photoName || '').trim() || String(txn.nationalId || '').trim() || String(txn.branch || '').trim());
               const photoItemsWithNotes = trackingPhotoItems.filter(photo => String(photo.note || '').trim());
               const photoItemsWithoutNotes = trackingPhotoItems.filter(photo => !String(photo.note || '').trim());
@@ -5576,7 +5767,10 @@
                                   </div>
                               </div>
                               <div className="text-left flex flex-col items-end">
-                                  <span className="text-slate-400 text-[10px] mb-0.5">رصيد مكافآتك 🎁</span>
+                                  <div className="flex items-center gap-2">
+                                      <span className="text-slate-400 text-[10px] mb-0.5">رصيد مكافآتك 🎁</span>
+                                      {availableRewards > 0 && <button type="button" title="اطلب استخدام مكافآتك" aria-label={`اطلب استخدام رصيد المكافآت ${availableRewards} جنيه`} onClick={() => { const message = `السلام عليكم، أرغب في طلب استخدام/استبدال رصيد مكافآتي المتاح (${availableRewards} ج.م).\nرقم الإيصال: #${txn.receiptNo}\nالاسم: ${txn.clientName || txn.groomName || 'العميل'}\nيرجى توضيح الخدمات التي يمكن استبدال الرصيد بها. شكراً لكم.`; openWhatsApp(settings.studioPhone || '01201260040', message); }} className="studio-reward-request"><i className="ph-fill ph-gift text-lg"></i></button>}
+                                  </div>
                                   <span className="text-lg sm:text-xl font-black text-purple-400">{availableRewards} <span className="text-xs">ج.م</span></span>
                               </div>
                           </div>
@@ -5588,9 +5782,9 @@
                                   <div className="w-8 h-8 rounded-full bg-purple-500/20 text-purple-400 flex items-center justify-center shrink-0">
                                       <i className="ph-fill ph-sparkle text-lg"></i>
                                   </div>
-                                  <p className="text-xs text-purple-200 leading-relaxed font-bold">
-                                      تهانينا! لديك رصيد مكافآت. يمكنك استخدامه كخصم على أي حجز قادم أو استبداله بخدمات مثل طباعة الصور المجانية.
-                                  </p>
+                                  <div className="min-w-0 flex-1">
+                                      <p className="text-xs text-purple-200 leading-relaxed font-bold">تهانينا! لديك رصيد مكافآت. يمكنك استخدامه كخصم على حجز قادم أو طلب استبداله بخدمة من خدمات الاستوديو.</p>
+                                  </div>
                               </div>
                           )}
 
@@ -5675,18 +5869,10 @@
                               </div>
                           )}
                           {isWedding && txn.weddingDate && <div className="bg-slate-950 p-3 rounded-xl mb-4 border border-slate-800 flex items-center justify-between text-sm"><span className="text-slate-400">موعد الزفاف:</span><span className="font-bold text-pink-300">{formatDateOnly(txn.weddingDate)}</span></div>}
-                          {(clientDisplayReqs || clientPhotoRows.length > 0 || clientRegularPrintItems.length > 0 || clientInstantPrintItems.length > 0) && <div className="bg-slate-950/80 border border-slate-700 rounded-2xl p-4 mb-4 shadow-inner">
-                              <div className="flex items-center gap-2 mb-3">
-                                  <div className={`w-9 h-9 rounded-xl ${isWedding ? 'bg-pink-500/15 text-pink-300 border-pink-400/30' : 'bg-blue-500/15 text-blue-300 border-blue-400/30'} border flex items-center justify-center`}><i className={`ph-fill ${isWedding ? 'ph-heart' : 'ph-list-dashes'} text-lg`}></i></div>
-                                  <p className="text-slate-200 text-sm font-black">الخدمات والملاحظات</p>
-                              </div>
-                              {clientDisplayReqs && <p className="mb-2 min-w-0 whitespace-pre-wrap break-words text-xs leading-relaxed text-slate-300">{clientDisplayReqs}</p>}
-                              {clientPhotoRows.length > 0 && <div className="grid w-full min-w-0 grid-cols-1 gap-2 sm:grid-cols-2">{clientPhotoRows.map((photo, idx) => <div key={idx} className="min-w-0 rounded-xl border border-blue-500/15 bg-blue-950/15 p-2.5">
-                                  <p className="min-w-0 break-words text-[11px] leading-relaxed text-slate-200"><span className="font-mono font-black text-indigo-300">#{photo.number || idx + 1}</span><span className="mx-1 text-slate-600">—</span><span>{photo.serviceType || photo.service || 'خدمة تصوير'}</span></p>
-                                  {photo.note && <p className="mt-0.5 min-w-0 break-words text-[10px] leading-relaxed text-slate-400">{photo.note}</p>}
-                              </div>)}</div>}
-                              {clientRegularPrintItems.length > 0 && <div className="mt-3 rounded-2xl border border-fuchsia-400/25 bg-gradient-to-br from-fuchsia-950/30 via-slate-950/60 to-violet-950/25 p-3"><div className="mb-2 flex items-center justify-between gap-2"><p className="flex items-center gap-1.5 text-xs font-black text-fuchsia-100"><i className="ph-fill ph-printer text-fuchsia-300"></i>قوالب الطباعة المرتبطة بأرقام الصور</p><span className="rounded-lg border border-fuchsia-300/20 bg-fuchsia-400/10 px-2 py-1 text-[9px] font-black text-fuchsia-100">{clientRegularPrintItems.reduce((sum, item) => sum + (Number(item.qty) || 0), 0)} طبعة</span></div><div className="grid grid-cols-1 gap-2 sm:grid-cols-2">{clientRegularPrintItems.map((item, itemIdx) => <div key={`${item.name}-${itemIdx}`} className="min-w-0 rounded-xl border border-fuchsia-300/15 bg-slate-950/75 p-2.5"><div className="flex items-start justify-between gap-2"><div className="min-w-0"><strong className="block break-words text-[11px] font-black text-fuchsia-50">{item.name}</strong><span className="mt-1 block text-[9px] text-fuchsia-100/60">مقاس {item.size || getPrintSize(item) || '—'} · العدد {item.qty}</span></div><i className="ph-fill ph-link shrink-0 text-cyan-300"></i></div>{Array.isArray(item.photoRefs) && item.photoRefs.length > 0 ? <div className="mt-2 flex flex-wrap gap-1.5">{item.photoRefs.map((ref, refIdx) => <span key={refIdx} className="rounded-md border border-cyan-300/20 bg-cyan-950/35 px-1.5 py-1 font-mono text-[9px] font-black text-cyan-100">#{ref.number}</span>)}</div> : <span className="mt-2 block text-[9px] text-amber-200/70">بدون رقم صورة مرتبط</span>}</div>)}</div></div>}
-                              {clientInstantPrintItems.length > 0 && <div className="mt-2 flex flex-wrap items-center gap-2 rounded-xl border border-amber-300/20 bg-amber-950/20 px-3 py-2 text-[10px] font-black text-amber-100"><i className="ph-fill ph-lightning text-amber-300"></i><span>طباعة فورية: {clientInstantPrintItems.reduce((sum, item) => sum + (Number(item.qty) || 0), 0)} طبعة</span>{clientInstantPrintItems.flatMap(item => Array.isArray(item.photoRefs) ? item.photoRefs : []).map((ref, refIdx) => <span key={refIdx} className="rounded-md border border-amber-300/20 bg-amber-400/10 px-1.5 py-1 font-mono">#{ref.number}</span>)}</div>}
+                          {clientServiceSummary && <div className="mb-4 flex min-w-0 items-center gap-2.5 rounded-2xl border border-amber-300/20 bg-gradient-to-l from-amber-950/25 via-slate-900/80 to-slate-950/70 px-3.5 py-3 shadow-inner">
+                              <span className="flex shrink-0 items-center gap-2 rounded-xl border border-amber-300/20 bg-amber-400/10 px-2.5 py-1.5 text-[10px] font-black text-amber-100"><i className="ph-fill ph-list-dashes text-amber-300"></i> الخدمات والملاحظات</span>
+                              <span className="h-5 w-px shrink-0 bg-amber-200/20"></span>
+                              <p title={clientServiceSummary} className="min-w-0 flex-1 overflow-hidden text-ellipsis whitespace-nowrap text-[11px] font-semibold leading-6 text-slate-200">{clientServiceSummary}</p>
                           </div>}
                           {txn.paymentPending && <div className="mb-4 bg-amber-950/40 border border-amber-500/35 rounded-2xl p-4 flex items-start gap-3 shadow-lg"><i className="ph-fill ph-hourglass-medium text-amber-300 text-2xl shrink-0"></i><div><p className="text-amber-200 font-black text-sm">المبلغ قيد اعتماد الاستوديو</p><p className="text-amber-100/80 text-xs leading-relaxed mt-1">سيتم تحديد واعتماد قيمة الحساب عند حضورك للاستوديو. يمكنك بعد الاعتماد دفع المبلغ كاملاً أو جزء منه حتى الاستلام.</p></div></div>}
                           {txn.appointmentConfirmed && <div className="mb-4 bg-emerald-950/40 border border-emerald-500/40 rounded-2xl p-4 flex items-start gap-3 shadow-lg"><i className="ph-fill ph-seal-check text-emerald-300 text-2xl shrink-0"></i><div><p className="text-emerald-200 font-black text-sm">تم تأكيد موعدك بنجاح</p><p className="text-emerald-100/80 text-xs leading-relaxed mt-1">{txn.confirmationMessage || 'ننتظرك في الموعد المحدد بكل ترحاب. شكراً لثقتك بنا.'}</p></div></div>}
